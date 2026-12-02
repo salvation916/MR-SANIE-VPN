@@ -1,0 +1,158 @@
+{
+  "adminUser": "MR SANIE VPN",
+  "adminPass": "mahumane2009",
+  "stats": {
+    "totalConnectedPeople": 38
+  },
+  "codes": [
+    {
+      "code": "TRIAL-L2GNCNUD6HJ7VU",
+      "customerName": "Blessing Community #2",
+      "codeType": "Paid Code",
+      "deviceOption": "50 People Community",
+      "maxUsers": 50,
+      "connectedPeople": 0,
+      "networks": [
+        "MTN 🇿🇦",
+        "Cell C 🇿🇦"
+      ],
+      "dataGb": 100,
+      "validityDays": 30,
+      "vlessLink": "vless://4a8e2b10-91c3-4d7a-80e2-63b7e8d02c41@102.165.34.12:443?encryption=none&security=tls&sni=cellc.co.za&type=ws&path=%2Fvless#BlessingCommunity2-TRIAL-L2GNCNUD6HJ7VU",
+      "status": "Active",
+      "vlessStatus": "WORKING",
+      "pingMs": 78,
+      "createdAt": 1796199339303,
+      "notes": "50 People Community • MTN 🇿🇦, Cell C 🇿🇦"
+    },
+    {
+      "code": "TRIAL-EU4U8TW6BXJ6HT",
+      "customerName": "Blessing Community #1",
+      "codeType": "Paid Code",
+      "deviceOption": "50 People Community",
+      "maxUsers": 50,
+      "connectedPeople": 0,
+      "networks": [
+        "MTN 🇿🇦",
+        "Cell C 🇿🇦"
+      ],
+      "dataGb": 100,
+      "validityDays": 30,
+      "vlessLink": "vless://4a8e2b10-91c3-4d7a-80e2-63b7e8d02c41@102.165.34.12:443?encryption=none&security=tls&sni=cellc.co.za&type=ws&path=%2Fvless#BlessingCommunity1-TRIAL-EU4U8TW6BXJ6HT",
+      "status": "Active",
+      "vlessStatus": "WORKING",
+      "pingMs": 78,
+      "createdAt": 1796199339303,
+      "notes": "50 People Community • MTN 🇿🇦, Cell C 🇿🇦"
+    },
+    {
+      "code": "TRIAL-VYRS6LHGXYZ5K4",
+      "customerName": "Akhona Mahumane (VIP)",
+      "codeType": "Trial Code",
+      "network": "MTN, Telkom, Cell C",
+      "dataGb": 180,
+      "validityDays": 30,
+      "maxUsers": 25,
+      "connectedPeople": 18,
+      "status": "Active",
+      "createdAt": 1796197570450,
+      "notes": ""
+    },
+    {
+      "code": "TRIAL-SANIE99VIP24K",
+      "customerName": "Akhona M.",
+      "codeType": "Paid Code",
+      "network": "MTN & Telkom",
+      "dataGb": 100,
+      "validityDays": 30,
+      "maxUsers": 25,
+      "connectedPeople": 14,
+      "status": "Active",
+      "createdAt": 1796024756142,
+      "notes": "VIP 100GB Bundle customer"
+    },
+    {
+      "code": "TRIAL-CELLCSPECIAL1",
+      "customerName": "Blessing Mahumane",
+      "codeType": "Trial Code",
+      "network": "Cell C 🇿🇦",
+      "dataGb": 50,
+      "validityDays": 25,
+      "maxUsers": 25,
+      "connectedPeople": 8,
+      "status": "Active",
+      "createdAt": 1795851956142,
+      "notes": "Cell C Holiday Special (25 Dec)"
+    },
+    {
+      "code": "TRIAL-TELKOM88FAST4",
+      "customerName": "Sipho Khumalo",
+      "codeType": "Paid Code",
+      "network": "Telkom 🇿🇦",
+      "dataGb": 140,
+      "validityDays": 30,
+      "maxUsers": 5,
+      "connectedPeople": 4,
+      "status": "Active",
+      "createdAt": 1796111156142,
+      "notes": "Pro 140GB family pack"
+    },
+    {
+      "code": "TRIAL-MTNFREE24H8X",
+      "customerName": "Lerato Dlamini",
+      "codeType": "Trial Code",
+      "network": "MTN 🇿🇦",
+      "dataGb": 10,
+      "validityDays": 7,
+      "maxUsers": 25,
+      "connectedPeople": 12,
+      "status": "Active",
+      "createdAt": 1796175956142,
+      "notes": "7-Day trial pass for 25 people"
+    }
+  ],
+  "vlessConfigs": [
+    {
+      "id": "vless_1",
+      "name": "Cell C Mahumane Ultra Zero-Rate",
+      "targetNetworks": [
+        "Cell C 🇿🇦"
+      ],
+      "vlessUri": "vless://4a8e2b10-91c3-4d7a-80e2-63b7e8d02c41@102.165.34.12:443?encryption=none&security=tls&sni=cellc.co.za&type=ws&path=%2Fvless-cellc#CellC-Special-SA",
+      "server": "102.165.34.12",
+      "port": 443,
+      "uuid": "4a8e2b10-91c3-4d7a-80e2-63b7e8d02c41",
+      "sni": "cellc.co.za",
+      "path": "/vless-cellc",
+      "active": true
+    },
+    {
+      "id": "vless_2",
+      "name": "MTN Fast Direct Zero-Rated SNI",
+      "targetNetworks": [
+        "MTN 🇿🇦"
+      ],
+      "vlessUri": "vless://8c7d1e34-55f2-4a1b-9e8c-123456789abc@102.165.78.89:443?encryption=none&security=tls&sni=mtn.co.za&type=ws&path=%2Fvless-mtn#MTN-Direct-SA",
+      "server": "102.165.78.89",
+      "port": 443,
+      "uuid": "8c7d1e34-55f2-4a1b-9e8c-123456789abc",
+      "sni": "mtn.co.za",
+      "path": "/vless-mtn",
+      "active": true
+    },
+    {
+      "id": "vless_3",
+      "name": "Telkom Free MoBiz Tunnel",
+      "targetNetworks": [
+        "Telkom 🇿🇦"
+      ],
+      "vlessUri": "vless://7e2d9a44-1234-5678-abcd-ef0123456789@102.165.112.5:443?encryption=none&security=tls&sni=telkom.co.za&type=ws&path=%2Fvless-telkom#Telkom-MoBiz-SA",
+      "server": "102.165.112.5",
+      "port": 443,
+      "uuid": "7e2d9a44-1234-5678-abcd-ef0123456789",
+      "sni": "telkom.co.za",
+      "path": "/vless-telkom",
+      "active": true
+    }
+  ]
+}

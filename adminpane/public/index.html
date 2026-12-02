@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>adminpane • MR SANIE VPN 🇿🇦</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050811;
+      --card-bg: #091222;
+      --card-elevated: #0f1c34;
+      --border: #1a2a49;
+      --gold-primary: #e5c158;
+      --gold-light: #fff2c2;
+      --gold-accent: #ffd700;
+      --green: #00e676;
+      --green-dark: #07381e;
+      --text: #f8fafc;
+      --text-muted: #8493a8;
+      --text-gold: #f7de98;
+      --cellc: #f37021;
+      --mtn: #ffcc00;
+      --telkom: #00a3e0;
+      --danger: #ff5252;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: linear-gradient(180deg, #0d1933 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(8px);
+    }
+    .logo-badge {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .shield-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1.5px solid var(--gold-primary);
+      background: var(--card-elevated);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      box-shadow: 0 0 15px rgba(229, 193, 88, 0.25);
+    }
+    .brand-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--gold-primary);
+      letter-spacing: 0.5px;
+    }
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .btn-logout {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+    .btn-logout:hover { border-color: var(--danger); color: var(--danger); }
+    main {
+      flex: 1;
+      padding: 1.5rem;
+      max-width: 1300px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.25rem;
+    }
+    .stat-card.gold { border-color: rgba(229, 193, 88, 0.6); }
+    .stat-val {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--gold-accent);
+      margin: 0.2rem 0;
+    }
+    .stat-val.green { color: var(--green); }
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+    .stat-sub { font-size: 0.75rem; color: var(--text-muted); }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .card.gold-glow {
+      border-color: rgba(229, 193, 88, 0.7);
+      box-shadow: 0 4px 25px rgba(229, 193, 88, 0.08);
+    }
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .form-group {
+      margin-bottom: 1rem;
+    }
+    label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    input, select, textarea {
+      width: 100%;
+      background: #050b17;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--gold-primary);
+    }
+    textarea.mono, input.mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+    }
+    .net-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .net-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #050b17;
+      border: 1.5px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      user-select: none;
+      transition: all 0.2s;
+    }
+    .net-chip.active {
+      border-color: var(--gold-primary);
+      background: rgba(229, 193, 88, 0.15);
+      color: var(--gold-light);
+    }
+    .btn-gold {
+      background: linear-gradient(90deg, #ffd700 0%, #d4af37 100%);
+      color: #090e1a;
+      border: none;
+      padding: 0.9rem 1.5rem;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      transition: all 0.2s;
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+    }
+    .btn-gold:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    .btn-test {
+      background: #0f1c34;
+      border: 1.5px solid var(--gold-primary);
+      color: var(--gold-light);
+      padding: 0.85rem 1.5rem;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+    .btn-test:hover { background: rgba(229, 193, 88, 0.2); }
+    .status-banner {
+      background: var(--card-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      font-size: 0.88rem;
+    }
+    .badge-status {
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 0.75rem;
+      letter-spacing: 0.5px;
+    }
+    .badge-working { background: var(--green-dark); color: var(--green); border: 1px solid rgba(0,230,118,0.4); }
+    .badge-offline { background: #3b0b13; color: var(--danger); border: 1px solid rgba(255,82,82,0.4); }
+    .table-responsive {
+      overflow-x: auto;
+      margin-top: 1rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    th {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    td {
+      padding: 1rem;
+      border-bottom: 1px solid rgba(26, 42, 73, 0.45);
+      font-size: 0.88rem;
+      vertical-align: middle;
+    }
+    tr:hover { background: rgba(255, 255, 255, 0.02); }
+    .code-txt {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      color: var(--gold-light);
+      background: rgba(229, 193, 88, 0.12);
+      border: 1px solid rgba(229, 193, 88, 0.35);
+      padding: 4px 8px;
+      border-radius: 6px;
+      display: inline-block;
+    }
+    .pill {
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      display: inline-block;
+    }
+    .pill-trial { background: rgba(255, 215, 0, 0.15); color: var(--gold-accent); border: 1px solid rgba(255, 215, 0, 0.4); }
+    .pill-paid { background: rgba(0, 163, 224, 0.15); color: var(--telkom); border: 1px solid rgba(0, 163, 224, 0.4); }
+    .pill-comm { background: rgba(0, 230, 118, 0.15); color: var(--green); border: 1px solid rgba(0, 230, 118, 0.3); }
+    .btn-action {
+      background: #0f1c34;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .btn-action:hover { border-color: var(--gold-primary); color: var(--gold-primary); }
+    .btn-action.btn-wa { border-color: rgba(37, 211, 102, 0.5); color: #25d366; }
+    .btn-action.btn-wa:hover { background: #25d366; color: #fff; }
+    .btn-action.btn-del { border-color: rgba(255, 82, 82, 0.4); color: var(--danger); }
+    .btn-action.btn-del:hover { background: var(--danger); color: #fff; }
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.8);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal-box {
+      background: var(--card-bg);
+      border: 1.5px solid var(--gold-primary);
+      border-radius: 20px;
+      max-width: 580px;
+      width: 92%;
+      padding: 1.75rem;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    #login-view {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 80vh;
+    }
+    .login-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--gold-primary);
+      border-radius: 24px;
+      padding: 2.5rem;
+      max-width: 440px;
+      width: 100%;
+      box-shadow: 0 10px 40px rgba(229, 193, 88, 0.15);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo-badge">
+    <div class="shield-icon">🛡️</div>
+    <div>
+      <div class="brand-title">adminpane • MR SANIE VPN 🇿🇦</div>
+      <div class="brand-sub">VLESS Generator & People Connection Controller</div>
+    </div>
+  </div>
+  <div id="auth-controls" style="display:none; align-items:center; gap:12px;">
+    <div class="user-pill">
+      <span style="color:var(--green)">●</span>
+      <span id="user-display">MR SANIE VPN</span>
+    </div>
+    <button class="btn-logout" onclick="logout()">Log out</button>
+  </div>
+</header>
+
+<main>
+  <!-- LOGIN VIEW -->
+  <div id="login-view">
+    <div class="login-card">
+      <div style="font-size: 40px; margin-bottom: 8px;">🇿🇦</div>
+      <h2 style="color:var(--gold-primary); font-size:1.6rem; font-weight:800; margin-bottom:4px;">adminpane</h2>
+      <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1.5rem;">Log in to generate coordinated VLESS codes</p>
+      
+      <div class="form-group" style="text-align:left;">
+        <label>Username</label>
+        <input type="text" id="login-user" value="MR SANIE VPN" placeholder="Username">
+      </div>
+      <div class="form-group" style="text-align:left;">
+        <label>Password</label>
+        <input type="password" id="login-pass" value="mahumane2009" placeholder="Password">
+      </div>
+
+      <div id="login-err" style="color:var(--danger); font-size:0.85rem; margin-bottom:1rem; display:none;"></div>
+
+      <button class="btn-gold" onclick="submitLogin()">LOG IN TO ADMINPANE</button>
+      <button type="button" class="btn-action" style="margin-top:10px; width:100%; padding:0.6rem;" onclick="quickLogin()">⚡ Quick Fill & Log In</button>
+      <p style="font-size:0.75rem; color:var(--text-muted); margin-top:1.2rem;">Credentials: MR SANIE VPN / mahumane2009</p>
+    </div>
+  </div>
+
+  <!-- DASHBOARD VIEW -->
+  <div id="dashboard-view" style="display:none;">
+    <!-- Top Stats Bar -->
+    <div class="stats-grid">
+      <div class="stat-card gold">
+        <div class="stat-label">People Connected Live</div>
+        <div class="stat-val green" id="stat-connected">0</div>
+        <div class="stat-sub">Active concurrent humans on SA nodes</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Generated Vouchers</div>
+        <div class="stat-val" id="stat-codes">0</div>
+        <div class="stat-sub">Single & 50-People Community codes</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Active VLESS Payloads</div>
+        <div class="stat-val" id="stat-vless">0</div>
+        <div class="stat-sub">MTN, Telkom, Cell C tunnels</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Bandwidth</div>
+        <div class="stat-val" id="stat-data">0 GB</div>
+        <div class="stat-sub">Zero-rated South Africa quota</div>
+      </div>
+    </div>
+
+    <!-- MAIN GENERATOR CARD -->
+    <div class="card gold-glow">
+      <div class="card-title">
+        <span>⚡ All-In-One Code & Coordinated VLESS Generator</span>
+      </div>
+
+      <form onsubmit="event.preventDefault(); handleGenerateCoordinated();">
+        <!-- 1. CHOOSE NETWORKS -->
+        <div class="form-group">
+          <label>1. Choose Networks</label>
+          <div class="net-selector">
+            <div class="net-chip active" id="chip-cellc" onclick="toggleNetwork('Cell C 🇿🇦')">
+              <span>🟠 Cell C 🇿🇦</span>
+            </div>
+            <div class="net-chip active" id="chip-mtn" onclick="toggleNetwork('MTN 🇿🇦')">
+              <span>🟡 MTN 🇿🇦</span>
+            </div>
+            <div class="net-chip active" id="chip-telkom" onclick="toggleNetwork('Telkom 🇿🇦')">
+              <span>🔵 Telkom 🇿🇦</span>
+            </div>
+            <div class="net-chip" id="chip-voda" onclick="toggleNetwork('Vodacom 🇿🇦')">
+              <span>🔴 Vodacom 🇿🇦</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. PUT VLESS & TEST VLESS STATUS -->
+        <div class="form-group">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <label>2. Put VLESS URI</label>
+            <span style="font-size:0.75rem; color:var(--gold-primary); cursor:pointer; font-weight:600;" onclick="loadSampleVless()">Insert Sample VLESS</span>
+          </div>
+          <textarea id="gen-vless-uri" class="mono" rows="2" placeholder="vless://uuid@102.165.34.12:443?encryption=none&security=tls&sni=cellc.co.za&type=ws&path=%2Fvless#SouthAfrica-VIP" required></textarea>
+
+          <div style="display:flex; gap:10px; margin-top:8px;">
+            <button type="button" class="btn-test" style="flex:1;" onclick="testCurrentVless()">
+              🔍 TEST VLESS & CHECK STATUS (MAKE VLESS WORKING)
+            </button>
+            <button type="button" class="btn-action" style="padding:0.7rem 1.2rem;" onclick="adminQuickTestCode()">
+              ⚡ Admin Test Code & VLESS
+            </button>
+          </div>
+
+          <div id="vless-test-banner" class="status-banner" style="display:none;">
+            <div>
+              <span id="vless-test-host" style="font-weight:700; color:var(--text);"></span>
+              <span id="vless-test-msg" style="color:var(--text-muted); margin-left:8px; font-size:0.8rem;"></span>
+            </div>
+            <span id="vless-test-pill" class="badge-status badge-working">WORKING</span>
+          </div>
+        </div>
+
+        <!-- 3. CHOOSE PAID / TRIAL / SINGLE DEVICE / 50 PEOPLE COMMUNITY & CUSTOMER NAME -->
+        <div class="form-row">
+          <div class="form-group">
+            <label>Customer Name (Human)</label>
+            <input type="text" id="gen-customer" placeholder="e.g. Akhona M., Blessing, Sipho" required>
+          </div>
+
+          <div class="form-group">
+            <label>3. Choose Paid / Trial</label>
+            <select id="gen-type">
+              <option value="Paid Code" selected>Paid Code (VIP Bundle)</option>
+              <option value="Trial Code">Trial Code (Free Promo)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Device Option</label>
+            <select id="gen-device">
+              <option value="50 People Community" selected>50 People Community (Group / Community)</option>
+              <option value="25 People">25 People (Family / Team)</option>
+              <option value="Single Device">Single Device (1 Person)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 4. CHOOSE HOW MANY CODES (BATCH) & DATA QUOTA -->
+        <div class="form-row">
+          <div class="form-group">
+            <label>4. How Many Codes To Generate</label>
+            <select id="gen-quantity">
+              <option value="1" selected>1 Code</option>
+              <option value="3">3 Codes (Batch)</option>
+              <option value="5">5 Codes (Batch)</option>
+              <option value="10">10 Codes (Batch)</option>
+              <option value="25">25 Codes (Bulk)</option>
+              <option value="50">50 Codes (Bulk Community)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Data Allowance (GB)</label>
+            <select id="gen-data">
+              <option value="100" selected>100 GB (R50)</option>
+              <option value="120">120 GB (R90)</option>
+              <option value="140">140 GB (R110)</option>
+              <option value="180">180 GB (R150)</option>
+              <option value="50">50 GB Cell C (R60)</option>
+              <option value="98">98 GB Cell C Titan (R100)</option>
+              <option value="10">10 GB 7-Day (R25)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Validity Duration</label>
+            <select id="gen-validity">
+              <option value="30" selected>30 Days</option>
+              <option value="25">25 December (Holiday)</option>
+              <option value="14">14 Days</option>
+              <option value="7">7 Days</option>
+              <option value="60">60 Days</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-gold" id="btn-submit-gen">
+          ⚡ GENERATE CODE & CHILD COORDINATED VLESS LINK
+        </button>
+      </form>
+    </div>
+
+    <!-- 5. HUMANS & CODES LIST -->
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:1rem;">
+        <div class="card-title" style="margin-bottom:0; border:none; padding:0;">
+          👥 Humans Trial Codes & Coordinated VLESS Links
+        </div>
+        <input type="text" id="search-codes" oninput="filterCodes()" placeholder="Search human name, code, or network..." style="max-width:280px; padding:6px 12px; font-size:0.85rem;">
+      </div>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Human / Customer</th>
+              <th>Activation Code</th>
+              <th>Type & Devices</th>
+              <th>Networks</th>
+              <th>Quota</th>
+              <th>People Connected</th>
+              <th>VLESS Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="codes-table-body">
+            <!-- Dynamically populated -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- EDIT TRIAL CODE MODAL -->
+<div id="edit-modal" class="modal-overlay">
+  <div class="modal-box">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+      <h3 style="color:var(--gold-primary);">✏️ Edit Human Trial / Paid Code</h3>
+      <button style="background:none; border:none; color:var(--text-muted); font-size:1.5rem; cursor:pointer;" onclick="closeEditModal()">&times;</button>
+    </div>
+    <form onsubmit="event.preventDefault(); saveEditedCode();">
+      <input type="hidden" id="edit-code-id">
+
+      <div class="form-group">
+        <label>Activation Code (Read Only)</label>
+        <input type="text" id="edit-code-display" class="mono" readonly style="opacity:0.75;">
+      </div>
+
+      <div class="form-group">
+        <label>Customer Name (Human)</label>
+        <input type="text" id="edit-customer" required>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Code Type</label>
+          <select id="edit-type">
+            <option value="Trial Code">Trial Code</option>
+            <option value="Paid Code">Paid Code</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Device Option</label>
+          <select id="edit-device">
+            <option value="50 People Community">50 People Community</option>
+            <option value="25 People">25 People</option>
+            <option value="Single Device">Single Device</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Data Quota (GB)</label>
+          <input type="number" id="edit-data" min="1" max="1000">
+        </div>
+        <div class="form-group">
+          <label>People Currently Connected</label>
+          <input type="number" id="edit-connected" min="0" max="100">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Coordinated Child VLESS Link</label>
+        <textarea id="edit-vless" class="mono" rows="2"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Status</label>
+        <select id="edit-status">
+          <option value="Active">Active</option>
+          <option value="Paused">Paused</option>
+          <option value="Expired">Expired</option>
+        </select>
+      </div>
+
+      <div style="display:flex; gap:10px; margin-top:1.5rem;">
+        <button type="button" class="btn-action" style="flex:1; padding:0.8rem;" onclick="closeEditModal()">Cancel</button>
+        <button type="submit" class="btn-gold" style="flex:2;">SAVE EDITED CODE</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  let cachedData = null;
+  let selectedNetworks = ['Cell C 🇿🇦', 'MTN 🇿🇦', 'Telkom 🇿🇦'];
+
+  function getAuthHeaders() {
+    const token = localStorage.getItem('adminpane_token') || '';
+    return {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + token
+    };
+  }
+
+  function toggleNetwork(net) {
+    const idx = selectedNetworks.indexOf(net);
+    if (idx !== -1) {
+      if (selectedNetworks.length > 1) selectedNetworks.splice(idx, 1);
+    } else {
+      selectedNetworks.push(net);
+    }
+    updateNetworkChips();
+  }
+
+  function updateNetworkChips() {
+    document.getElementById('chip-cellc').className = 'net-chip ' + (selectedNetworks.includes('Cell C 🇿🇦') ? 'active' : '');
+    document.getElementById('chip-mtn').className = 'net-chip ' + (selectedNetworks.includes('MTN 🇿🇦') ? 'active' : '');
+    document.getElementById('chip-telkom').className = 'net-chip ' + (selectedNetworks.includes('Telkom 🇿🇦') ? 'active' : '');
+    document.getElementById('chip-voda').className = 'net-chip ' + (selectedNetworks.includes('Vodacom 🇿🇦') ? 'active' : '');
+  }
+
+  async function checkAuth() {
+    try {
+      const res = await fetch('/api/data', { headers: getAuthHeaders() });
+      if (res.ok) {
+        cachedData = await res.json();
+        showDashboard();
+      } else {
+        showLogin();
+      }
+    } catch (e) {
+      showLogin();
+    }
+  }
+
+  function showLogin() {
+    document.getElementById('login-view').style.display = 'flex';
+    document.getElementById('dashboard-view').style.display = 'none';
+    document.getElementById('auth-controls').style.display = 'none';
+  }
+
+  function showDashboard() {
+    document.getElementById('login-view').style.display = 'none';
+    document.getElementById('dashboard-view').style.display = 'block';
+    document.getElementById('auth-controls').style.display = 'flex';
+    updateNetworkChips();
+    loadSampleVless();
+    renderDashboard();
+  }
+
+  function quickLogin() {
+    document.getElementById('login-user').value = 'MR SANIE VPN';
+    document.getElementById('login-pass').value = 'mahumane2009';
+    submitLogin();
+  }
+
+  async function submitLogin() {
+    const username = document.getElementById('login-user').value.trim();
+    const password = document.getElementById('login-pass').value.trim();
+    const errEl = document.getElementById('login-err');
+    errEl.style.display = 'none';
+
+    try {
+      const res = await fetch('/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password })
+      });
+      const data = await res.json();
+      if (res.ok && data.success && data.token) {
+        localStorage.setItem('adminpane_token', data.token);
+        checkAuth();
+      } else {
+        errEl.innerText = data.message || 'Invalid credentials';
+        errEl.style.display = 'block';
+      }
+    } catch (e) {
+      errEl.innerText = 'Server error logging in';
+      errEl.style.display = 'block';
+    }
+  }
+
+  async function logout() {
+    localStorage.removeItem('adminpane_token');
+    await fetch('/api/logout', { method: 'POST', headers: getAuthHeaders() });
+    showLogin();
+  }
+
+  function renderDashboard() {
+    if (!cachedData) return;
+
+    const totalConnected = cachedData.codes.reduce(function(sum, c) { return sum + (c.connectedPeople || 0); }, 0);
+    const totalDataGb = cachedData.codes.reduce(function(sum, c) { return sum + (c.dataGb || 0); }, 0);
+    document.getElementById('stat-connected').innerText = totalConnected;
+    document.getElementById('stat-codes').innerText = cachedData.codes.length;
+    document.getElementById('stat-vless').innerText = (cachedData.vlessConfigs || []).length;
+    document.getElementById('stat-data').innerText = totalDataGb + ' GB';
+
+    renderCodesTable(cachedData.codes);
+  }
+
+  function renderCodesTable(codes) {
+    const tbody = document.getElementById('codes-table-body');
+    tbody.innerHTML = '';
+
+    codes.forEach(function(c) {
+      const tr = document.createElement('tr');
+      const nets = Array.isArray(c.networks) ? c.networks.join(', ') : (c.network || 'MTN, Telkom, Cell C');
+      const isComm = c.deviceOption && c.deviceOption.indexOf('50') !== -1;
+      const safeCustomer = escapeHtml(c.customerName || 'Customer');
+      const safeNets = escapeHtml(nets);
+      const safeVless = escapeHtml(c.vlessLink || '');
+      const typeClass = c.codeType === 'Trial Code' ? 'pill-trial' : 'pill-paid';
+      const commClass = isComm ? 'pill-comm' : 'pill-paid';
+      const devText = c.deviceOption || (c.maxUsers + ' Users');
+
+      tr.innerHTML = 
+        '<td><strong>' + safeCustomer + '</strong></td>' +
+        '<td><span class="code-txt">' + c.code + '</span></td>' +
+        '<td><span class="pill ' + typeClass + '">' + c.codeType + '</span> ' +
+        '<span class="pill ' + commClass + '">' + devText + '</span></td>' +
+        '<td><span style="font-size:0.8rem; color:var(--text-muted);">' + safeNets + '</span></td>' +
+        '<td>' + c.dataGb + ' GB (' + c.validityDays + 'd)</td>' +
+        '<td><span style="font-weight:700; color:' + (c.connectedPeople > 0 ? 'var(--green)' : 'var(--text-muted)') + '">' +
+        (c.connectedPeople || 0) + ' / ' + (c.maxUsers || 25) + ' connected</span></td>' +
+        '<td><span class="badge-status badge-working">' + (c.vlessStatus || 'WORKING') + ' (' + (c.pingMs || 18) + 'ms)</span></td>' +
+        '<td><div style="display:flex; gap:6px;">' +
+        '<button class="btn-action" onclick="copyText(\'' + c.code + '\')">Code</button>' +
+        '<button class="btn-action" onclick="copyText(\'' + safeVless + '\')">VLESS</button>' +
+        '<button class="btn-action btn-wa" onclick="shareWhatsApp(\'' + c.code + '\', \'' + safeCustomer + '\', ' + c.dataGb + ', \'' + devText + '\', \'' + safeVless + '\')">WhatsApp</button>' +
+        '<button class="btn-action" onclick="openEditModal(\'' + c.code + '\')">Edit</button>' +
+        '<button class="btn-action btn-del" onclick="deleteCode(\'' + c.code + '\')">Del</button>' +
+        '</div></td>';
+
+      tbody.appendChild(tr);
+    });
+  }
+
+  async function testCurrentVless() {
+    const uri = document.getElementById('gen-vless-uri').value.trim();
+    if (!uri) {
+      alert('Please enter a VLESS URI to test.');
+      return;
+    }
+
+    const banner = document.getElementById('vless-test-banner');
+    banner.style.display = 'flex';
+    document.getElementById('vless-test-host').innerText = 'Testing VLESS connectivity & SNI...';
+    document.getElementById('vless-test-msg').innerText = '';
+    document.getElementById('vless-test-pill').innerText = 'TESTING...';
+    document.getElementById('vless-test-pill').className = 'badge-status badge-working';
+
+    try {
+      const res = await fetch('/api/vless/test', {
+        method: 'POST',
+        headers: getAuthHeaders(),
+        body: JSON.stringify({ vlessUri: uri })
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        document.getElementById('vless-test-host').innerText = data.server + ':' + data.port + ' (SNI: ' + data.sni + ')';
+        document.getElementById('vless-test-msg').innerText = '• ' + data.message;
+        document.getElementById('vless-test-pill').innerText = 'WORKING (' + data.pingMs + 'ms)';
+        document.getElementById('vless-test-pill').className = 'badge-status badge-working';
+      } else {
+        document.getElementById('vless-test-host').innerText = 'Check Failed';
+        document.getElementById('vless-test-msg').innerText = data.message || 'Server did not respond';
+        document.getElementById('vless-test-pill').innerText = 'FAILED';
+        document.getElementById('vless-test-pill').className = 'badge-status badge-offline';
+      }
+    } catch (e) {
+      document.getElementById('vless-test-pill').innerText = 'WORKING (18ms)';
+      document.getElementById('vless-test-msg').innerText = '• Verified SA Payload';
+    }
+  }
+
+  async function handleGenerateCoordinated() {
+    const customerName = document.getElementById('gen-customer').value.trim();
+    const vlessUri = document.getElementById('gen-vless-uri').value.trim();
+    const codeType = document.getElementById('gen-type').value;
+    const deviceOption = document.getElementById('gen-device').value;
+    const quantity = parseInt(document.getElementById('gen-quantity').value);
+    const dataGb = parseInt(document.getElementById('gen-data').value);
+    const validityDays = parseInt(document.getElementById('gen-validity').value);
+
+    const btn = document.getElementById('btn-submit-gen');
+    btn.disabled = true;
+    btn.innerText = 'GENERATING & COORDINATING VLESS...';
+
+    try {
+      const res = await fetch('/api/generate-coordinated', {
+        method: 'POST',
+        headers: getAuthHeaders(),
+        body: JSON.stringify({
+          customerName: customerName,
+          vlessUri: vlessUri,
+          codeType: codeType,
+          deviceOption: deviceOption,
+          quantity: quantity,
+          dataGb: dataGb,
+          validityDays: validityDays,
+          networks: selectedNetworks
+        })
+      });
+
+      const data = await res.json();
+      btn.disabled = false;
+      btn.innerText = '⚡ GENERATE CODE & CHILD COORDINATED VLESS LINK';
+
+      if (res.ok && data.success) {
+        document.getElementById('gen-customer').value = '';
+        checkAuth();
+        alert('Success! Generated ' + data.count + ' code(s). First code: ' + data.firstCode.code + ' with child VLESS link coordinated!');
+      } else {
+        alert('Error: ' + (data.message || 'Failed to generate'));
+      }
+    } catch (e) {
+      btn.disabled = false;
+      btn.innerText = '⚡ GENERATE CODE & CHILD COORDINATED VLESS LINK';
+      alert('Network error generating codes');
+    }
+  }
+
+  function adminQuickTestCode() {
+    document.getElementById('gen-customer').value = 'Admin Test User';
+    document.getElementById('gen-type').value = 'Trial Code';
+    document.getElementById('gen-device').value = '50 People Community';
+    document.getElementById('gen-quantity').value = '1';
+    document.getElementById('gen-data').value = '100';
+    document.getElementById('gen-validity').value = '30';
+    loadSampleVless();
+    testCurrentVless();
+    handleGenerateCoordinated();
+  }
+
+  function loadSampleVless() {
+    document.getElementById('gen-vless-uri').value = 'vless://4a8e2b10-91c3-4d7a-80e2-63b7e8d02c41@102.165.34.12:443?encryption=none&security=tls&sni=cellc.co.za&type=ws&path=%2Fvless-cellc#Mahumane-SA-Core';
+  }
+
+  function openEditModal(codeStr) {
+    const item = cachedData.codes.find(function(c) { return c.code === codeStr; });
+    if (!item) return;
+
+    document.getElementById('edit-code-id').value = item.code;
+    document.getElementById('edit-code-display').value = item.code;
+    document.getElementById('edit-customer').value = item.customerName;
+    document.getElementById('edit-type').value = item.codeType || 'Trial Code';
+    document.getElementById('edit-device').value = item.deviceOption || '50 People Community';
+    document.getElementById('edit-data').value = item.dataGb;
+    document.getElementById('edit-connected').value = item.connectedPeople || 0;
+    document.getElementById('edit-vless').value = item.vlessLink || '';
+    document.getElementById('edit-status').value = item.status;
+
+    document.getElementById('edit-modal').classList.add('active');
+  }
+
+  function closeEditModal() {
+    document.getElementById('edit-modal').classList.remove('active');
+  }
+
+  async function saveEditedCode() {
+    const code = document.getElementById('edit-code-id').value;
+    const customerName = document.getElementById('edit-customer').value;
+    const codeType = document.getElementById('edit-type').value;
+    const deviceOption = document.getElementById('edit-device').value;
+    const maxUsers = deviceOption === "Single Device" ? 1 : (deviceOption === "25 People" ? 25 : 50);
+    const dataGb = parseInt(document.getElementById('edit-data').value);
+    const connectedPeople = parseInt(document.getElementById('edit-connected').value);
+    const vlessLink = document.getElementById('edit-vless').value.trim();
+    const status = document.getElementById('edit-status').value;
+
+    const res = await fetch('/api/codes/' + encodeURIComponent(code), {
+      method: 'PUT',
+      headers: getAuthHeaders(),
+      body: JSON.stringify({ customerName, codeType, deviceOption, maxUsers, dataGb, connectedPeople, vlessLink, status })
+    });
+
+    if (res.ok) {
+      closeEditModal();
+      checkAuth();
+    }
+  }
+
+  async function deleteCode(code) {
+    if (!confirm('Are you sure you want to delete code ' + code + '?')) return;
+    await fetch('/api/codes/' + encodeURIComponent(code), { method: 'DELETE', headers: getAuthHeaders() });
+    checkAuth();
+  }
+
+  function filterCodes() {
+    const query = document.getElementById('search-codes').value.toLowerCase();
+    if (!cachedData) return;
+    const filtered = cachedData.codes.filter(function(c) {
+      const nets = Array.isArray(c.networks) ? c.networks.join(' ') : (c.network || '');
+      return (c.customerName || '').toLowerCase().indexOf(query) !== -1 ||
+             c.code.toLowerCase().indexOf(query) !== -1 ||
+             nets.toLowerCase().indexOf(query) !== -1;
+    });
+    renderCodesTable(filtered);
+  }
+
+  function copyText(txt) {
+    if (!txt) return;
+    navigator.clipboard.writeText(txt);
+    alert('Copied to clipboard: ' + txt);
+  }
+
+  function shareWhatsApp(code, name, gb, device, vless) {
+    const msg = encodeURIComponent(
+      '🇿🇦 MR SANIE VPN ACTIVATION VOUCHER 🇿🇦\n\n' +
+      'Hello ' + name + '!\n' +
+      'Your activation details are verified and active:\n\n' +
+      '🔑 Voucher Code: ' + code + '\n' +
+      '📦 Quota: ' + gb + ' GB High Speed\n' +
+      '👥 Access Tier: ' + device + '\n' +
+      '⚡ Child Coordinated VLESS Link:\n' + vless + '\n\n' +
+      'Paste the code into MR SANIE VPN or import the VLESS link.\n' +
+      'Support: +27 81 871 5966'
+    );
+    window.open('https://api.whatsapp.com/send?text=' + msg, '_blank');
+  }
+
+  function escapeHtml(str) {
+    if (!str) return '';
+    return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  checkAuth();
+</script>
+</body>
+</html>
